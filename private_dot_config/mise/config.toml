@@ -1,5 +1,5 @@
 [tools]
-act                       = "0.2.98"
+act                       = "0.2.99"
 actionlint                = "1.7.12"
 atuin                     = "18.25.1"
 bat                       = "0.26.1"
@@ -50,7 +50,7 @@ yq                        = "4.54.3"
 "npm:@openai/codex"             = "0.172.0"
 "npm:ccstatusline"              = "2.2.34"
 "npm:ccusage"                   = "20.1.2"
-"npm:skills"                    = "1.9.0"
+"npm:skills"                    = "1.9.1"
 
 # CLI binaries (formerly managed by aqua) -- pinned + checksum-verified via mise.lock
 # Versions are bare (no "v"/"cli-v"/"bws-v"/"kustomize/v" prefix) for consistency: verified that mise's
