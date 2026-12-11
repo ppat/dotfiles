@@ -100,6 +100,10 @@ provenance = "github-attestations"
 version = "0.14.12"
 backend = "aqua:dalance/procs"
 specifiers = ["0.14.12"]
+unsupported_platforms = [
+    "linux-arm64",
+    "linux-arm64-musl",
+]
 
 [tools."aqua:dalance/procs"."platforms.linux-x64"]
 checksum = "sha256:81964faf9d5cd0e9f399d5d0954fb6fe4d4d9f7d3cbec4507633df5a45b11713"
