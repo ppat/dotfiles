@@ -27,7 +27,7 @@ jobs:
   # Lints the commits on the branch. On a single-commit PR this is also the released string, since
   # squash_merge_commit_title is COMMIT_OR_PR_TITLE.
   commit-messages:
-    uses: ppat/github-workflows/.github/workflows/lint-commit-messages.yaml@71abc9fe3a7e32b786d2ce540e51d1ef0af749fb # v10.0.0
+    uses: ppat/github-workflows/.github/workflows/lint-commit-messages.yaml@dbe9822201584913b56e56abb94fe9e7b7e9352e # v10.1.0
     with:
       git_ref: ${{ github.head_ref }}
       fetch_depth: ${{ github.event.pull_request.commits || 0 }}
