@@ -12,7 +12,7 @@
       "extractVersion": "^v?(?<version>.+)$"
     },
     {
-      "description": "Language runtimes in the deployed mise pin set. Separate from pkg-cli because they carry the long release-age soaks below and because a runtime major is a different kind of event from a CLI major -- keeping the split visible in the header is why this repo does not collapse both onto one package scope.",
+      "description": "Language runtimes in the deployed mise pin set. Separate from pkg-cli because they carry the long release-age soaks below and because a runtime major is a different kind of event from a CLI major -- keeping the split visible in the header is why this repo does not collapse both onto one package scope. matchPackageNames matches the packageName Renovate reports, which for most mise tools is the upstream repository (python -> python/cpython), so both spellings are listed. The pkg-cli negations mirror this list and must change with it.",
       "groupName": "pkg-lang",
       "matchFileNames": [
         "private_dot_config/mise/**"
@@ -22,11 +22,15 @@
       ],
       "matchPackageNames": [
         "bun",
+        "oven-sh/bun",
         "go",
+        "golang/go",
         "node",
         "python",
+        "python/cpython",
         "rust",
-        "uv"
+        "uv",
+        "astral-sh/uv"
       ],
       "semanticCommitScope": "pkg-lang",
       "separateMajorMinor": true,
@@ -45,11 +49,15 @@
       ],
       "matchPackageNames": [
         "!bun",
+        "!oven-sh/bun",
         "!go",
+        "!golang/go",
         "!node",
         "!python",
+        "!python/cpython",
         "!rust",
-        "!uv"
+        "!uv",
+        "!astral-sh/uv"
       ],
       "semanticCommitScope": "pkg-cli",
       "separateMajorMinor": true,
