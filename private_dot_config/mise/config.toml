@@ -40,17 +40,17 @@ python                    = "3.15.3"
 ripgrep                   = "16.0.0"
 rust                      = "1.99.1"
 shellcheck                = "0.12.0"
-talosctl                  = "1.14.8"
+talosctl                  = "1.14.9"
 usage                     = "7.7.0"
 uv                        = "0.13.17"
 yamllint                  = "1.38.0"
 yq                        = "4.55.1"
 
-"npm:@anthropic-ai/claude-code" = "2.1.353"
+"npm:@anthropic-ai/claude-code" = "2.1.356"
 "npm:@openai/codex"             = "0.179.0"
 "npm:ccstatusline"              = "2.2.34"
 "npm:ccusage"                   = "20.1.4"
-"npm:skills"                    = "1.11.0"
+"npm:skills"                    = "1.12.2"
 
 # CLI binaries (formerly managed by aqua) -- pinned + checksum-verified via mise.lock
 # Versions are bare (no "v"/"cli-v"/"bws-v"/"kustomize/v" prefix) for consistency: verified that mise's
