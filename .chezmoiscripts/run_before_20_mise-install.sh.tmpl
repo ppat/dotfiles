@@ -21,7 +21,7 @@ bootstrap_mise_config() {
   local bootstrap_dir
   bootstrap_dir="$(mktemp -d)"
   cp "${source_dir}/config.toml" "${bootstrap_dir}/config.toml"
-  cp "${source_dir}/mise.lock" "${bootstrap_dir}/mise.lock"
+  copy_mise_lock "${bootstrap_dir}"
   echo "${bootstrap_dir}"
 }
 
