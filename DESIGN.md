@@ -95,6 +95,13 @@ with the file managed rather than ignored: one `chezmoi apply --force` left it m
 non-interactive apply hard-failed on "has changed since chezmoi last wrote it" with no TTY to answer on. It looks
 like untidiness; it is load-bearing.
 
+`mise.lock` can also point at dependency sidecars: for a PyPI tool installed through uv, a `uv.lock` and
+`pyproject.toml` recorded by a path relative to the lock (`.mise/locks/<tool>/<version>`). mise writes them under
+`private_dot_config/mise/.mise/locks/` in the source tree, which chezmoi never deploys because it skips source
+entries starting with a dot. So both scripts copy the lock through `copy_mise_lock` in
+`.chezmoitemplates/script_mise.sh`, which brings the sidecars along. A lock that reaches a machine without them
+fails `mise install` for that tool with "dependency sidecar ...: No such file or directory".
+
 There is deliberately **no** first-run special case — no seed config, no sentinel file, no wiping of the mise
 config directory. An earlier design staged fresh machines in two passes on the assumption that `npm:`/`pipx:`/
 `cargo:` entries need `node`/`bun`/`uv`/`cargo-binstall` installed by an earlier pass. That premise is false:
