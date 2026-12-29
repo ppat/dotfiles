@@ -18,7 +18,19 @@ main() {
   echo
 
   log_info "Mise | Refreshing mise.lock from source (picks up Renovate-driven checksum updates)..."
-  cp {{ .chezmoi.sourceDir }}/private_dot_config/mise/mise.lock "$(dirname "${MISE_GLOBAL_CONFIG_FILE}")/mise.lock"
+  local mise_config_dir
+  mise_config_dir="$(dirname "${MISE_GLOBAL_CONFIG_FILE}")"
+  cp {{ .chezmoi.sourceDir }}/private_dot_config/mise/mise.lock "${mise_config_dir}/mise.lock"
+  # mise.lock points at dependency sidecars (e.g. a pipx tool's uv.lock) by a path relative to itself, and
+  # in this source tree mise writes them under .mise/locks/. chezmoi skips source entries that start with a
+  # dot, so they only reach the machine by being copied next to the lock here. Without them, installing a
+  # tool that has one fails with "dependency sidecar ...: No such file or directory". Replaced wholesale so
+  # sidecars of tools no longer locked do not linger.
+  rm -rf "${mise_config_dir}/.mise/locks"
+  if [[ -d {{ .chezmoi.sourceDir }}/private_dot_config/mise/.mise/locks ]]; then
+    mkdir -p "${mise_config_dir}/.mise"
+    cp -R {{ .chezmoi.sourceDir }}/private_dot_config/mise/.mise/locks "${mise_config_dir}/.mise/locks"
+  fi
   echo
 
   upgrade_mise_packages | sed -E 's|^(.*)|    \1|g'
