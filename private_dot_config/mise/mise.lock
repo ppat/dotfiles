@@ -1967,7 +1967,7 @@ provenance = "github-attestations"
 version = "1.38.0"
 backend = "pipx:yamllint"
 specifiers = ["1.38.0"]
-uv = { path = ".mise/locks/yamllint/1.38.0", digest = "sha256:7d791b53076c087e4be67c355ee9a37579bb287bb18510cc8dea723294703c66" }
+uv = { path = ".mise/locks/yamllint/1.38.0", digest = "sha256:de5b379b0ffd813141fea681097ac8d07c5b53539b978bb1710b9e3a6b52de34" }
 
 [[tools.yq]]
 version = "4.55.1"
