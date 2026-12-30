@@ -481,50 +481,50 @@ url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/asset
 provenance = "github-attestations"
 
 [[tools.coder]]
-version = "2.39.7"
+version = "2.39.8"
 backend = "aqua:coder/coder"
-specifiers = ["2.39.7"]
+specifiers = ["2.39.8"]
 
 [tools.coder."platforms.linux-arm64"]
-checksum = "sha256:9ec68a8c096b815f729ae5b3f4cce19f69f3e3834cb40edf2c45622558e57616"
-url = "https://github.com/coder/coder/releases/download/v2.39.7/coder_2.39.7_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/886770862"
+checksum = "sha256:fb72c6ee08ec7e3a7f8c0a3fbc1c2ad2ffd92b025a84ec8daa6564cb1809aa09"
+url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230857"
 provenance = "github-attestations"
 
 [tools.coder."platforms.linux-arm64-musl"]
-checksum = "sha256:9ec68a8c096b815f729ae5b3f4cce19f69f3e3834cb40edf2c45622558e57616"
-url = "https://github.com/coder/coder/releases/download/v2.39.7/coder_2.39.7_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/886770862"
+checksum = "sha256:fb72c6ee08ec7e3a7f8c0a3fbc1c2ad2ffd92b025a84ec8daa6564cb1809aa09"
+url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230857"
 provenance = "github-attestations"
 
 [tools.coder."platforms.linux-x64"]
-checksum = "sha256:f1fe57b42d3421bad54fc4be95fa6ec79ed8f197b6bb6d1fce9378b9adf457b0"
-url = "https://github.com/coder/coder/releases/download/v2.39.7/coder_2.39.7_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/886770364"
+checksum = "sha256:7f09e114182aac3238000d1dc213d74ed868dafc9cefb911ccb7095e5d1a229c"
+url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230311"
 provenance = "github-attestations"
 
 [tools.coder."platforms.linux-x64-baseline"]
-checksum = "sha256:f1fe57b42d3421bad54fc4be95fa6ec79ed8f197b6bb6d1fce9378b9adf457b0"
-url = "https://github.com/coder/coder/releases/download/v2.39.7/coder_2.39.7_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/886770364"
+checksum = "sha256:7f09e114182aac3238000d1dc213d74ed868dafc9cefb911ccb7095e5d1a229c"
+url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230311"
 provenance = "github-attestations"
 
 [tools.coder."platforms.linux-x64-musl"]
-checksum = "sha256:f1fe57b42d3421bad54fc4be95fa6ec79ed8f197b6bb6d1fce9378b9adf457b0"
-url = "https://github.com/coder/coder/releases/download/v2.39.7/coder_2.39.7_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/886770364"
+checksum = "sha256:7f09e114182aac3238000d1dc213d74ed868dafc9cefb911ccb7095e5d1a229c"
+url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230311"
 provenance = "github-attestations"
 
 [tools.coder."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:f1fe57b42d3421bad54fc4be95fa6ec79ed8f197b6bb6d1fce9378b9adf457b0"
-url = "https://github.com/coder/coder/releases/download/v2.39.7/coder_2.39.7_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/886770364"
+checksum = "sha256:7f09e114182aac3238000d1dc213d74ed868dafc9cefb911ccb7095e5d1a229c"
+url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230311"
 provenance = "github-attestations"
 
 [tools.coder."platforms.macos-arm64"]
-checksum = "sha256:e23cbc806a4f323eccc55053eee5abf502097b4e39a84c751f5e633b5aad63ab"
-url = "https://github.com/coder/coder/releases/download/v2.39.7/coder_2.39.7_darwin_arm64.zip"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/886769626"
+checksum = "sha256:0d1817eb0babf789c55534b5e6308a18ef3d6af4833acbcbd537a4b36233f012"
+url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_darwin_arm64.zip"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/924229550"
 provenance = "github-attestations"
 
 [[tools.crane]]
@@ -1612,14 +1612,14 @@ checksum = "sha256:aec2514ea1ceb2ba52455e9ec65986f6749a06dd759e5db2a72e6889668c9
 url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-darwin-arm64.tar.gz"
 
 [[tools."npm:@anthropic-ai/claude-code"]]
-version = "2.1.356"
+version = "2.1.357"
 backend = "npm:@anthropic-ai/claude-code"
-specifiers = ["2.1.356"]
+specifiers = ["2.1.357"]
 
 [[tools."npm:@openai/codex"]]
-version = "0.179.0"
+version = "0.180.0"
 backend = "npm:@openai/codex"
-specifiers = ["0.179.0"]
+specifiers = ["0.180.0"]
 
 [[tools."npm:ccstatusline"]]
 version = "2.2.34"
