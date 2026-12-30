@@ -10,8 +10,9 @@
 //
 // WHAT THIS PROVES, precisely: every type and scope *literal* reachable from the Renovate config
 // this repo pins -- its own files plus the ppat/renovate-presets files it extends, read at the
-// pinned tag -- is in the commitlint enums or is provably overridden here, and the breaking-marker
-// templates still match the upstream shape they were derived from.
+// pinned tag -- is in the commitlint enums or is provably overridden here; that every commit prefix is
+// one whose breaking marker this file can evaluate; that the two local marker rules decide the '!'
+// on every major; and that the upstream marker never marks a chore or internal-* header.
 //
 // WHAT IT DOES NOT PROVE: which rule wins for a given dependency. Renovate resolves that from repo
 // state -- which files a manager finds, which of them end up in one branch -- and no static reading
@@ -37,7 +38,26 @@ const root = readLocal('.github/renovate.json')
 // A prefix built from handlebars over semanticCommitType/Scope carries no literal of its own -- what
 // it renders is the semanticCommit* values collected separately. A prefix that is a whole literal
 // header (the kubernetes preset's `feat(kubernetes-api)!:`) does carry one, and must be checked.
-const PASSTHROUGH = /^\{\{semanticCommitType\}\}\{\{#if semanticCommitScope\}\}\(\{\{semanticCommitScope\}\}\)\{\{\/if\}\}!?:$/
+//
+// Every templated prefix in reach is the same stem -- type, then the scope in parentheses when there
+// is one -- followed by a breaking marker and the colon. The marker is the only part that varies, so
+// each one is modelled as a predicate over the header's final type and scope, and a marker not listed
+// here fails the check: a '!' this file cannot evaluate is a header it cannot vouch for.
+const STEM = '{{semanticCommitType}}{{#if semanticCommitScope}}({{semanticCommitScope}}){{/if}}'
+const MARKERS = new Map([
+  ['', { kind: 'never', marks: () => false }],
+  ['!', { kind: 'always', marks: () => true }],
+  // ppat/renovate-presets' major rule: '!' unless the final type is chore or the scope's first
+  // dash-separated segment is 'internal'. Renovate renders the prefix before a scope that is itself a
+  // template, so the scope this tests is the raw string a rule set -- the reason templated scopes are
+  // refused outright below rather than evaluated.
+  [
+    "{{#unless (or (equals semanticCommitType 'chore') (equals (lookup (split semanticCommitScope '-') 0) 'internal'))}}!{{/unless}}",
+    { kind: 'conditional', marks: (type, scope) => !(type === 'chore' || scope.split('-')[0] === 'internal') },
+  ],
+])
+const parsePrefix = (value) =>
+  value.startsWith(STEM) && value.endsWith(':') ? MARKERS.get(value.slice(STEM.length, -1)) : undefined
 const LITERAL_HEADER = /^([a-z]+)(?:\(([^)]*)\))?!?:$/
 
 // Resolve every `extends` entry to something readable, or record it as uncovered.
@@ -109,7 +129,7 @@ for (const { name, config, local } of sources) {
 const checkHeaderLiteral = (value, site) => {
   const m = value.match(LITERAL_HEADER)
   if (!m) {
-    fail.push(`commitMessagePrefix '${value}' at ${site.path} is neither the pass-through template nor a literal header -- cannot be checked`)
+    fail.push(`commitMessagePrefix '${value}' at ${site.path} is neither a known stem-plus-marker template nor a literal header -- cannot be checked`)
     return false
   }
   const [, type, scope = ''] = m
@@ -125,10 +145,17 @@ for (const site of sites) {
     continue
   }
   if (site.key === 'semanticCommitScope') {
-    if (!SCOPES.includes(site.value)) fail.push(`scope '${site.value}' emitted at ${site.path} is not in scope-enum`)
+    if (site.value.includes('{{')) {
+      // The marker tests the raw string, not what it renders to, so a templated scope can go wrong in
+      // both directions: render internal-* while testing as something else (a '!' on an internal
+      // header), or test as internal-* while rendering a shipped scope (a shipped '!' lost).
+      fail.push(`scope '${site.value}' at ${site.path} is a template; the breaking marker tests it as raw text, so its '!' cannot be evaluated`)
+    } else if (!SCOPES.includes(site.value)) {
+      fail.push(`scope '${site.value}' emitted at ${site.path} is not in scope-enum`)
+    }
     continue
   }
-  if (PASSTHROUGH.test(site.value)) continue
+  if (parsePrefix(site.value)) continue
 
   const verdict = checkHeaderLiteral(site.value, site)
   if (verdict === true || verdict === false) continue
@@ -168,17 +195,55 @@ if (!effectiveDefault) {
   note.push(`unmatched dependencies fall through to '${effectiveDefault.value}' (${effectiveDefault.source})`)
 }
 
-// The two breaking-marker rules in commit-taxonomy.json are derived from the upstream major rule:
-// one strips its '!', the other restores it. If a preset bump changes the upstream template shape
-// those two stop describing the same header and the derivation is silently wrong -- catch that here
-// rather than on the next major bump.
-const passthrough = sites.filter((s) => s.key === 'commitMessagePrefix' && PASSTHROUGH.test(s.value)).map((s) => s.value)
-const stripped = passthrough.filter((v) => !v.includes('!'))
-const marked = passthrough.filter((v) => v.includes('!'))
-if (!stripped.length || !marked.length) {
-  fail.push('expected both a marker-stripping and a marker-restoring pass-through prefix; the upstream template shape has changed')
-} else if (!marked.every((v) => v.replace('!:', ':') === stripped[0])) {
-  fail.push('the marker-restoring prefix is no longer the marker-stripping one plus "!" -- re-derive both from the upstream major rule')
+// The breaking marker. The policy is by path (.claude/rules/commits.md): a major of something chezmoi
+// deploys carries '!', a major of anything else does not. commit-taxonomy.json implements it with two
+// rules -- one strips the marker from every major, one restores it on the deployed paths whatever the
+// type -- and they decide the header only if they come after every upstream prefix. The upstream
+// marker decides by type and scope instead, which disagrees with the path policy in both directions,
+// so losing either local rule changes headers. Renovate applies packageRules in extends order with the
+// repo's own config last, which is the order computed here.
+const sourceOrder = (name) => {
+  const i = sources.findIndex((s) => s.name === name)
+  return i === 0 ? sources.length : i
+}
+const prefixSites = sites
+  .map((s, i) => ({ ...s, order: [sourceOrder(s.source), i] }))
+  .filter((s) => s.key === 'commitMessagePrefix' && parsePrefix(s.value))
+  .map((s) => ({ ...s, marker: parsePrefix(s.value), matchers: Object.fromEntries(JSON.parse(s.rule ?? '[]')) }))
+const appliedAfter = (a, b) => a.order[0] > b.order[0] || (a.order[0] === b.order[0] && a.order[1] > b.order[1])
+const isMajorOnly = (m) => JSON.stringify(m.matchUpdateTypes) === '["major"]'
+const strip = prefixSites.find((s) => s.local && s.marker.kind === 'never' && isMajorOnly(s.matchers) && Object.keys(s.matchers).length === 1)
+const restore = prefixSites.find((s) => s.local && s.marker.kind === 'always' && isMajorOnly(s.matchers) && s.matchers.matchFileNames?.length)
+const upstream = prefixSites.filter((s) => !s.local)
+
+if (!strip) {
+  fail.push(
+    'no local rule strips the breaking marker from every major (matchUpdateTypes ["major"] and nothing else) -- ' +
+    'the upstream marker would decide instead and mark majors on paths the policy leaves unmarked'
+  )
+} else if (!upstream.every((u) => appliedAfter(strip, u))) {
+  fail.push(`the marker-stripping rule at ${strip.path} is applied before an upstream prefix, so it does not decide the header`)
+}
+if (!restore) {
+  fail.push(
+    'no local rule restores the breaking marker on the deployed paths (matchUpdateTypes ["major"] plus matchFileNames) -- ' +
+    'majors of deployed dependencies would lose their "!", or keep it only when the upstream marker happens to agree'
+  )
+} else if (strip && !appliedAfter(restore, strip)) {
+  fail.push(`the marker-restoring rule at ${restore.path} is applied before the stripping rule, so the strip undoes it`)
+}
+
+// The upstream contract this repo relies on to call the strip rule a path policy rather than a
+// workaround: no ppat/renovate-presets prefix marks a chore or internal-* header. Evaluated over every
+// type and scope literal in reach, as raw strings, which is what the conditional marker sees. A
+// failure here is a preset bug, to be fixed in ppat/renovate-presets rather than absorbed here.
+const types = [...new Set(sites.filter((s) => s.key === 'semanticCommitType').map((s) => s.value))]
+const scopes = [...new Set(['', ...sites.filter((s) => s.key === 'semanticCommitScope').map((s) => s.value)])]
+for (const site of upstream) {
+  const wrong = types.flatMap((t) => scopes
+    .filter((sc) => (t === 'chore' || sc.split('-')[0] === 'internal') && site.marker.marks(t, sc))
+    .map((sc) => `${t}${sc ? `(${sc})` : ''}!`))
+  if (wrong.length) fail.push(`upstream prefix at ${site.path} marks headers that are chore or internal-*: ${wrong.join(', ')}`)
 }
 
 note.unshift(`checked ${sites.length} header-producing sites across ${sources.length} config sources`)
@@ -192,4 +257,4 @@ if (fail.length) {
   for (const f of fail) console.error(`  - ${f}`)
   process.exit(1)
 }
-console.log('\ncommit taxonomy check passed: every emittable type and scope literal is in the enum')
+console.log('\ncommit taxonomy check passed: every emittable type and scope literal is in the enum, and the local marker rules decide the "!" on every major')

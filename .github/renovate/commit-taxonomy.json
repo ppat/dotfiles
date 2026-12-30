@@ -4,14 +4,14 @@
   "semanticCommitScope": "internal-dependencies",
   "packageRules": [
     {
-      "description": "Strip the breaking marker that ppat/renovate-presets puts on every major. The shared preset is conservative because it cannot know whether a dependency reaches a consumer; here it can be known per path, so the marker is removed globally and restored below only for what chezmoi deploys. Without this a major bump of a lint hook or a workflow action would claim a machine broke when nothing was deployed. The template is byte-identical to the preset's apart from the '!', so a future preset changing the prefix shape shows up as a diff rather than silently diverging",
+      "description": "Strip the breaking marker from every major; the rule below restores it on the paths chezmoi deploys. The policy is by path (.claude/rules/commits.md), and ppat/renovate-presets marks by header instead -- '!' on a major unless its type is chore or its scope is internal-* -- which disagrees in both directions here: it would mark a feat(pkg-system) major of a regex pin in a deployed file outside the restored paths (this rule prevents that), and would leave unmarked a deployed tool that an upstream rule types chore, as the dev-tools preset types renovate and jdx/mise (the rule below prevents that). So this rule implements the policy rather than working around the preset, and removing it changes headers. The template is the preset's stem with no marker; check-commit-taxonomy.mjs asserts this rule and the one below are applied after every upstream prefix",
       "matchUpdateTypes": [
         "major"
       ],
       "commitMessagePrefix": "{{semanticCommitType}}{{#if semanticCommitScope}}({{semanticCommitScope}}){{/if}}:"
     },
     {
-      "description": "Restore the breaking marker for majors of dependencies chezmoi deploys to a machine. Nothing here parses '!' -- there is no release -- so it is purely a claim, and the claim it is given is 'a major version of something installed on my machine changed', which makes `git log --grep '!:'` answer 'what could have broken my setup'. These are the paths that reach $HOME: the deployed mise pin set, its lockfile, and version pins embedded in the apply-time install scripts",
+      "description": "Restore the breaking marker for majors of dependencies chezmoi deploys to a machine, whatever their type. Nothing here parses '!' -- there is no release -- so it is purely a claim, and the claim it is given is 'a major version of something installed on my machine changed', which makes `git log --grep '!:'` answer 'what could have broken my setup'. These are the paths that reach $HOME: the deployed mise pin set, its lockfile, and version pins embedded in the apply-time install scripts",
       "matchUpdateTypes": [
         "major"
       ],
