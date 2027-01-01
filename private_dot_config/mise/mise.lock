@@ -481,50 +481,50 @@ url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/asset
 provenance = "github-attestations"
 
 [[tools.coder]]
-version = "2.39.8"
+version = "2.39.9"
 backend = "aqua:coder/coder"
-specifiers = ["2.39.8"]
+specifiers = ["2.39.9"]
 
 [tools.coder."platforms.linux-arm64"]
-checksum = "sha256:fb72c6ee08ec7e3a7f8c0a3fbc1c2ad2ffd92b025a84ec8daa6564cb1809aa09"
-url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230857"
+checksum = "sha256:cd71c6542f483c9b65d88323c2a80ac00a8aa230eb1c923a6497d1c427ac590b"
+url = "https://github.com/coder/coder/releases/download/v2.39.9/coder_2.39.9_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/930602196"
 provenance = "github-attestations"
 
 [tools.coder."platforms.linux-arm64-musl"]
-checksum = "sha256:fb72c6ee08ec7e3a7f8c0a3fbc1c2ad2ffd92b025a84ec8daa6564cb1809aa09"
-url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230857"
+checksum = "sha256:cd71c6542f483c9b65d88323c2a80ac00a8aa230eb1c923a6497d1c427ac590b"
+url = "https://github.com/coder/coder/releases/download/v2.39.9/coder_2.39.9_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/930602196"
 provenance = "github-attestations"
 
 [tools.coder."platforms.linux-x64"]
-checksum = "sha256:7f09e114182aac3238000d1dc213d74ed868dafc9cefb911ccb7095e5d1a229c"
-url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230311"
+checksum = "sha256:c5092ea956d167b337bd3615e1acf7e7c237caa6545c80fa9ce16ff172928f6c"
+url = "https://github.com/coder/coder/releases/download/v2.39.9/coder_2.39.9_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/930601527"
 provenance = "github-attestations"
 
 [tools.coder."platforms.linux-x64-baseline"]
-checksum = "sha256:7f09e114182aac3238000d1dc213d74ed868dafc9cefb911ccb7095e5d1a229c"
-url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230311"
+checksum = "sha256:c5092ea956d167b337bd3615e1acf7e7c237caa6545c80fa9ce16ff172928f6c"
+url = "https://github.com/coder/coder/releases/download/v2.39.9/coder_2.39.9_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/930601527"
 provenance = "github-attestations"
 
 [tools.coder."platforms.linux-x64-musl"]
-checksum = "sha256:7f09e114182aac3238000d1dc213d74ed868dafc9cefb911ccb7095e5d1a229c"
-url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230311"
+checksum = "sha256:c5092ea956d167b337bd3615e1acf7e7c237caa6545c80fa9ce16ff172928f6c"
+url = "https://github.com/coder/coder/releases/download/v2.39.9/coder_2.39.9_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/930601527"
 provenance = "github-attestations"
 
 [tools.coder."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:7f09e114182aac3238000d1dc213d74ed868dafc9cefb911ccb7095e5d1a229c"
-url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/924230311"
+checksum = "sha256:c5092ea956d167b337bd3615e1acf7e7c237caa6545c80fa9ce16ff172928f6c"
+url = "https://github.com/coder/coder/releases/download/v2.39.9/coder_2.39.9_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/930601527"
 provenance = "github-attestations"
 
 [tools.coder."platforms.macos-arm64"]
-checksum = "sha256:0d1817eb0babf789c55534b5e6308a18ef3d6af4833acbcbd537a4b36233f012"
-url = "https://github.com/coder/coder/releases/download/v2.39.8/coder_2.39.8_darwin_arm64.zip"
-url_api = "https://api.github.com/repos/coder/coder/releases/assets/924229550"
+checksum = "sha256:3442edba813c616d10edd06ef7209bc70e8bd795d1885b6b2a57bba455b850a1"
+url = "https://github.com/coder/coder/releases/download/v2.39.9/coder_2.39.9_darwin_arm64.zip"
+url_api = "https://api.github.com/repos/coder/coder/releases/assets/930600384"
 provenance = "github-attestations"
 
 [[tools.crane]]
@@ -1823,50 +1823,50 @@ url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellche
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
 
 [[tools.talosctl]]
-version = "1.14.9"
+version = "1.15.0"
 backend = "aqua:siderolabs/talos"
-specifiers = ["1.14.9"]
+specifiers = ["1.15.0"]
 
 [tools.talosctl."platforms.linux-arm64"]
-checksum = "sha256:e75450661b8c3a814272feebb73c206abe6c35a6a14e7ae2411ba0acef835129"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-linux-arm64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321062"
+checksum = "sha256:039f7b831dabb96a7811d9e7330a974e9cbf16d6e6f81406a54b1a47ec146399"
+url = "https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-linux-arm64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/927952077"
 provenance = "cosign"
 
 [tools.talosctl."platforms.linux-arm64-musl"]
-checksum = "sha256:e75450661b8c3a814272feebb73c206abe6c35a6a14e7ae2411ba0acef835129"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-linux-arm64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321062"
+checksum = "sha256:039f7b831dabb96a7811d9e7330a974e9cbf16d6e6f81406a54b1a47ec146399"
+url = "https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-linux-arm64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/927952077"
 provenance = "cosign"
 
 [tools.talosctl."platforms.linux-x64"]
-checksum = "sha256:08a909d44f01b9e808734cef4d06c8968b98c4518af2a26f98bcbd21c7e112f8"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-linux-amd64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321059"
+checksum = "sha256:609de34d0484df86edd70c75b6718e5de7260f11ca7b55cd68bc629d8fccd8da"
+url = "https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-linux-amd64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/927952055"
 provenance = "cosign"
 
 [tools.talosctl."platforms.linux-x64-baseline"]
-checksum = "sha256:08a909d44f01b9e808734cef4d06c8968b98c4518af2a26f98bcbd21c7e112f8"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-linux-amd64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321059"
+checksum = "sha256:609de34d0484df86edd70c75b6718e5de7260f11ca7b55cd68bc629d8fccd8da"
+url = "https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-linux-amd64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/927952055"
 provenance = "cosign"
 
 [tools.talosctl."platforms.linux-x64-musl"]
-checksum = "sha256:08a909d44f01b9e808734cef4d06c8968b98c4518af2a26f98bcbd21c7e112f8"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-linux-amd64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321059"
+checksum = "sha256:609de34d0484df86edd70c75b6718e5de7260f11ca7b55cd68bc629d8fccd8da"
+url = "https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-linux-amd64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/927952055"
 provenance = "cosign"
 
 [tools.talosctl."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:08a909d44f01b9e808734cef4d06c8968b98c4518af2a26f98bcbd21c7e112f8"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-linux-amd64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321059"
+checksum = "sha256:609de34d0484df86edd70c75b6718e5de7260f11ca7b55cd68bc629d8fccd8da"
+url = "https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-linux-amd64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/927952055"
 provenance = "cosign"
 
 [tools.talosctl."platforms.macos-arm64"]
-checksum = "sha256:2a2452656e27e021e347b5b71c36710c59ec660c0d9cd342125d0b89df9b83ea"
-url = "https://github.com/siderolabs/talos/releases/download/v1.14.9/talosctl-darwin-arm64"
-url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/921321145"
+checksum = "sha256:09128abdc02211ad46ff4061fddb35e677f899b01cb4d27eb88029a0a9fe88e6"
+url = "https://github.com/siderolabs/talos/releases/download/v1.15.0/talosctl-darwin-arm64"
+url_api = "https://api.github.com/repos/siderolabs/talos/releases/assets/927952098"
 provenance = "cosign"
 
 [[tools.usage]]
