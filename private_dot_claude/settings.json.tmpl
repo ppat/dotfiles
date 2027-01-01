@@ -1,6 +1,7 @@
 {
   "cleanupPeriodDays": 365,
   "env": {
+    "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION": "2500",
     "DISABLE_AUTOUPDATER": "1"
   },
   "attribution": {
@@ -206,6 +207,12 @@
   "feedbackDrafts": "off",
   "feedbackSurveyRate": 0,
   "tui": "fullscreen",
+{{- if eq .chezmoi.os "darwin" }}
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+{{- end }}
   "theme": "dark",
   "autoCompactEnabled": true,
   "remoteControlAtStartup": true,
@@ -228,6 +235,7 @@
     ],
     "classifyAllShell": true
   },
+  "voiceEnabled": {{ if eq .chezmoi.os "darwin" }}true{{ else }}false{{ end }},
   "defaultMode": "auto",
   "autoUpdates": false,
   "disableBypassPermissionsMode": "disable"
